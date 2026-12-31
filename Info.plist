@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.vibemic3.bluetooth</string>
+<key>CFBundleName</key><string>Vibe Mic 3</string>
+<key>CFBundleDisplayName</key><string>Vibe Mic 3</string>
+<key>CFBundleExecutable</key><string>VibeMic3</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.4</string>
+<key>CFBundleVersion</key><string>5</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>LSMultipleInstancesProhibited</key><true/>
+<key>NSBluetoothAlwaysUsageDescription</key><string>通过蓝牙读取已配对 DJI Mic 3 发射器的按键，用于本机快捷键控制。</string>
+</dict></plist>
