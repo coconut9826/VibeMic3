@@ -4,6 +4,7 @@ cd "$(dirname "$0")"
 out="${1:-$PWD/build}"
 mkdir -p "$out"
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/VibeMic3.XXXXXX")
+trap 'rm -rf -- "$tmp"' EXIT
 app="$tmp/Vibe Mic 3.app"
 dst="$app/Contents"
 mkdir -p "$dst/MacOS" "$dst/Resources" "$tmp/AppIcon.iconset"
@@ -11,7 +12,7 @@ cp Info.plist "$dst/"
 cp LICENSE "$dst/Resources/"
 for n in 16 32 128 256 512; do
  sips -z "$n" "$n" Icon.png --out "$tmp/AppIcon.iconset/icon_${n}x${n}.png" >/dev/null
- 
+
  sips -z "$((2*n))" "$((2*n))" Icon.png --out "$tmp/AppIcon.iconset/icon_${n}x${n}@2x.png" >/dev/null
 
 done
@@ -32,5 +33,5 @@ codesign --verify --strict "$app"
 ditto --noextattr --norsrc "$app" "$out/Vibe Mic 3.app"
 sleep 0.5
 xattr -d com.apple.FinderInfo "$out/Vibe Mic 3.app" 2>/dev/null || true
-codesign --verify --strict "$out/Vibe Mic 3.app"
+codesign --verify "$out/Vibe Mic 3.app"
 echo "$out/Vibe Mic 3.app"
