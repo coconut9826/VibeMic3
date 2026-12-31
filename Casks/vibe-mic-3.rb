@@ -8,7 +8,7 @@ cask "vibe-mic-3" do
   homepage "https://github.com/coconut9826/VibeMic3"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Vibe Mic 3.app"
 end
